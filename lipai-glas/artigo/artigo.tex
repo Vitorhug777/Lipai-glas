@@ -1,0 +1,154 @@
+\documentclass[10pt,twocolumn,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage[margin=1.8cm,columnsep=0.6cm]{geometry}
+\usepackage{graphicx,booktabs,amsmath,tikz,caption,hyperref}
+\usetikzlibrary{arrows.meta,positioning}
+\captionsetup{font=small,labelfont=bf}
+\renewcommand{\figurename}{Fig.}
+\renewcommand{\tablename}{Tabela}
+\renewcommand{\refname}{Referências}
+\renewcommand{\abstractname}{Resumo}
+\setlength{\parskip}{0pt}
+\title{\vspace{-1.2cm}\textbf{Classificação guiada por segmentação em histologia colorretal: um estudo no GlaS com MobileNetV3 e SegFormer}}
+\author{Vitor Hugo Rocha Curcino\\ \small Projeto Final -- Onboarding LIPAI, 2S-2026}
+\date{\vspace{-0.6cm}}
+\begin{document}
+\maketitle
+\begin{abstract}
+\noindent Investigamos se recortar a região de interesse obtida por segmentação melhora a classificação benigno $\times$ maligno de imagens histológicas do dataset GlaS. Uma MobileNetV3-Small classificou a imagem completa (linha de base, F1-macro $0{,}850 \pm 0{,}076$); um SegFormer-B0 segmentou as glândulas (Dice $0{,}896 \pm 0{,}006$); e a mesma MobileNetV3 classificou o recorte guiado pela máscara prevista (F1-macro $0{,}777 \pm 0{,}128$). A diferença de F1-macro foi $-0{,}072$ (IC 95\% bootstrap pareado $[-0{,}119; -0{,}030]$), portanto H0 não foi rejeitada. Como as glândulas ocupam quase toda a imagem, o recorte preservou em média 98\% dela, e a diferença observada concentrou-se em uma semente com treino interrompido cedo.
+\end{abstract}
+
+\section{Introdução}
+A morfologia glandular é o principal critério para graduar o adenocarcinoma colorretal: glândulas benignas são regulares e arredondadas, enquanto as malignas são deformadas e fundidas \cite{glas}. Uma hipótese natural é que restringir a entrada do classificador à região glandular, obtida por segmentação, reduza o ruído de fundo e melhore a classificação. Redes de segmentação como a U-Net \cite{unet}, o SegFormer \cite{segformer} e modelos de fundação como o MedSAM \cite{medsam} tornam essa estratégia viável. Este trabalho testa essa hipótese no GlaS com redes leves ($\leq 12$\,M parâmetros) pré-treinadas no ImageNet \cite{imagenet}, tendo a ResNet-18 \cite{resnet} como referência de porte.
+
+\textbf{Pergunta:} regiões de interesse obtidas por segmentação melhoram a classificação em relação à imagem completa? \textbf{H1:} a abordagem guiada obtém F1-macro superior no mesmo conjunto de teste; \textbf{H0:} não obtém.
+
+\section{Metodologia}
+\textbf{Dados.} O GlaS (Warwick-QU) tem 165 imagens H\&E de 16 pacientes, com máscaras de glândulas e rótulo benign/malignant \cite{glas}. Mantivemos a divisão oficial: teste = testA + testB (80 imagens; 37 benignas, 43 malignas). A validação foi separada do treino por paciente (\texttt{StratifiedGroupKFold}, $k=5$, \texttt{random\_state}=42), pela regra fixada \emph{a priori} ``duas classes presentes e tamanho mais próximo de 15\%'': 13 imagens (pacientes 6, 9 e 13). Restaram 72 imagens de treino. A divisão foi salva em \texttt{splits.csv} e reutilizada em todas as etapas. Onze pacientes aparecem no treino e no teste do split oficial (Seção~\ref{sec:lim}).
+
+\textbf{Protocolo comum.} Normalização e pesos de classe ($w_c = N/(K\,n_c)$: 1,29 benigna; 0,82 maligna) calculados só no treino; \emph{augmentation} só no treino (flip horizontal, rotação $\leq 15^\circ$, brilho/contraste $\pm 20\%$); 3 sementes (0, 1, 2), média $\pm$ desvio; teste usado uma vez por configuração.
+
+\textbf{Etapa 1 (imagem completa).} MobileNetV3-Small \cite{mobilenetv3} (1,52\,M parâmetros) com a última camada trocada por 2 saídas; entrada $224 \times 224$; AdamW, lr $10^{-4}$ na camada nova e $10^{-5}$ no backbone; batch 32; até 50 épocas; \emph{early stopping} pela F1-macro de validação (paciência 10).
+
+\textbf{Etapa 2 (segmentação).} SegFormer-B0 \cite{segformer} (encoder MiT-B0 ImageNet, 3,71\,M parâmetros), saída binária, entrada $256 \times 256$, perda BCE + Dice, AdamW lr $10^{-4}$, batch 8, \emph{early stopping} pelo Dice de validação. Transformações geométricas aplicadas igualmente à imagem e à máscara. Limiar escolhido na validação (0,50; 0,50; 0,55). As probabilidades foram ampliadas ao tamanho original antes da binarização.
+
+\textbf{Etapa 3 (recorte guiado).} Caixa mínima da máscara \emph{prevista} + 15\% de margem por lado, limitada às bordas, redimensionada a $224 \times 224$; máscara vazia $\Rightarrow$ imagem inteira (nenhum caso). Treino e validação também usaram máscaras previstas. Mesmo modelo, regime e hiperparâmetros da Etapa 1. Controle: o mesmo classificador avaliado com recortes da máscara real.
+
+\textbf{Comparação.} Diferença de F1-macro com IC 95\% por bootstrap pareado \cite{bootstrap} (1.000 reamostragens das 80 imagens, mesmo sorteio nas duas etapas, média das 3 sementes dentro de cada reamostragem) e teste de McNemar \cite{mcnemar} exato ($\alpha = 0{,}05$) por semente.
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[node distance=0.9cm, every node/.style={font=\footnotesize}, box/.style={draw,rounded corners=3pt,align=center,minimum height=1.0cm,text width=2.9cm}, ar/.style={-{Stealth[length=2.2mm]},thick}]
+\node[box] (img) {Imagem H\&E\\(splits.csv)};
+\node[box,right=0.9cm of img,yshift=1.0cm] (c1) {MobileNetV3-Small\\Etapa 1: imagem inteira};
+\node[box,right=0.9cm of img,yshift=-1.0cm] (seg) {SegFormer-B0\\Etapa 2: máscara};
+\node[box,right=1.1cm of seg] (crop) {Caixa da máscara\\+15\% de margem};
+\node[box,right=0.8cm of crop] (c3) {MobileNetV3-Small\\Etapa 3: recorte};
+\node[box,right=0.6cm of c3,yshift=1.0cm,text width=2.9cm] (cmp) {Comparação no teste\\F1-macro, IC bootstrap, McNemar};
+\draw[ar] (img.east) -- ++(0.5,0) |- (c1.west);
+\draw[ar] (img.east) -- ++(0.5,0) |- (seg.west);
+\draw[ar] (seg) -- node[above,font=\footnotesize]{prevista} (crop);
+\draw[ar] (crop) -- (c3);
+\draw[ar] (c1.east) -| (cmp.north);
+\draw[ar] (c3.east) -| (cmp.south);
+\end{tikzpicture}
+\caption{Fluxo do experimento: a mesma MobileNetV3-Small classifica a imagem completa (Etapa 1) e o recorte guiado pela máscara prevista do SegFormer-B0 (Etapas 2 e 3); as duas são comparadas nas mesmas 80 imagens de teste.}
+\label{fig:fluxo}
+\end{figure*}
+
+\section{Resultados e discussão}
+\begin{table}[t]
+\centering\small
+\caption{Etapa 1: imagem completa (teste, $n=80$).}
+\begin{tabular}{lccc}
+\toprule
+Semente & Época & F1-macro & Rev. maligna \\
+\midrule
+0 & 40 & 0,887 & 0,791 \\
+1 & 9 & 0,900 & 0,884 \\
+2 & 13 & 0,762 & 0,651 \\
+\midrule
+Média $\pm$ dp & & $0{,}850 \pm 0{,}076$ & $0{,}775 \pm 0{,}117$ \\
+\bottomrule
+\end{tabular}
+\vspace{2pt}\\ \parbox{\columnwidth}{\footnotesize Acurácia balanceada $0{,}856 \pm 0{,}073$; inferência 5,6--7,8\,ms/imagem (T4).}
+\label{tab:e1}
+\end{table}
+
+\textbf{Etapa 1.} A linha de base atingiu F1-macro $0{,}850 \pm 0{,}076$ (Tabela~\ref{tab:e1}). O erro dominante, em todas as sementes, foi maligna classificada como benigna (9, 5 e 15 falsos negativos), o erro clinicamente mais grave. A variação entre sementes acompanhou a época de parada: com validação de 13 imagens, a F1 de validação varia em saltos e o \emph{early stopping} interrompeu cedo a semente 2.
+
+\begin{table}[t]
+\centering\small
+\caption{Etapa 2: segmentação (teste, média $\pm$ dp).}
+\begin{tabular}{lcc}
+\toprule
+ & Dice & IoU \\
+\midrule
+Total & $0{,}896 \pm 0{,}006$ & $0{,}819 \pm 0{,}010$ \\
+Benigna & $0{,}905 \pm 0{,}007$ & $0{,}832 \pm 0{,}011$ \\
+Maligna & $0{,}889 \pm 0{,}006$ & $0{,}808 \pm 0{,}009$ \\
+\bottomrule
+\end{tabular}
+\vspace{2pt}\\ \parbox{\columnwidth}{\footnotesize Sem máscaras vazias: Dice sem vazias = total; \% FP sem lesão não se aplica.}
+\label{tab:e2}
+\end{table}
+
+\textbf{Etapa 2.} O SegFormer-B0 obteve Dice $0{,}896 \pm 0{,}006$ (Tabela~\ref{tab:e2}), muito mais estável que a classificação. As malignas foram ligeiramente mais difíceis, coerente com glândulas fundidas. Os erros concentraram-se nas bordas; os piores casos foram regiões inteiras confundidas com glândula. As glândulas ocupam em média 48\% (benignas) a 53\% (malignas) da imagem, espalhadas por toda ela.
+
+\begin{table}[t]
+\centering\small
+\caption{Comparação Etapa 1 $\times$ Etapa 3 (teste, $n=80$).}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lccc}
+\toprule
+ & E1 completa & E3 recorte & Controle (real) \\
+\midrule
+F1-macro & $0{,}850 \pm 0{,}076$ & $0{,}777 \pm 0{,}128$ & $0{,}777 \pm 0{,}134$ \\
+Ac. balanc. & $0{,}856 \pm 0{,}073$ & $0{,}786 \pm 0{,}119$ & $0{,}786 \pm 0{,}125$ \\
+Rev. maligna & $0{,}775 \pm 0{,}117$ & $0{,}698 \pm 0{,}199$ & $0{,}698 \pm 0{,}209$ \\
+\midrule
+\multicolumn{4}{l}{$\Delta$F1 (E3$-$E1) e IC 95\% bootstrap; McNemar (b/c, $p$)} \\
+Semente 0 & \multicolumn{2}{c}{$-0{,}243$ $[-0{,}353; -0{,}137]$} & 20/1, $p<0{,}001$ \\
+Semente 1 & \multicolumn{2}{c}{$0{,}000$ $[-0{,}038; 0{,}038]$} & 1/1, $p=1{,}00$ \\
+Semente 2 & \multicolumn{2}{c}{$+0{,}026$ $[-0{,}035; 0{,}088]$} & 2/4, $p=0{,}69$ \\
+\textbf{Média} & \multicolumn{2}{c}{$\mathbf{-0{,}072}$ $[-0{,}119; -0{,}030]$} & \\
+\bottomrule
+\end{tabular}
+\vspace{2pt}\\ \footnotesize b: E1 acerta e E3 erra; c: E1 erra e E3 acerta.
+\label{tab:e3}
+\end{table}
+
+\textbf{Etapa 3 e comparação.} O recorte guiado obteve F1-macro $0{,}777 \pm 0{,}128$, e a diferença média em relação à imagem completa foi $-0{,}072$, com IC 95\% totalmente abaixo de zero (Tabela~\ref{tab:e3}). Assim, H1 não é sustentada. A análise, porém, mostra que o recorte praticamente não alterou a entrada: a área média do recorte foi 97,7\% da imagem com a máscara prevista e 94,2\% com a real, pois a caixa que envolve glândulas espalhadas cobre quase tudo. Coerentemente, o controle com máscara real coincidiu com a Etapa 3 em 98\% das previsões. A piora concentrou-se na semente 0 (melhor época 15, F1 de validação 0,69, revocação maligna 0,49); nas sementes 1 e 2 a diferença foi nula ou positiva e o McNemar não foi significativo. Logo, a diferença observada reflete principalmente a instabilidade do treino, e não um efeito do recorte. Imagens que passaram de acerto para erro tiveram Dice médio de 0,885, contra 0,897 das que não mudaram: máscaras piores pesam pouco.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig2_exemplos.png}
+\caption{Exemplos do teste (semente 1, recortes da Etapa 3): (a, b) acertos; (c) erro após o recorte, com máscara de Dice baixo e recorte parcial; (d) erro nas duas etapas, apesar de máscara boa.}
+\label{fig:ex}
+\end{figure}
+
+A Fig.~\ref{fig:ex} ilustra os casos. Nos acertos, o recorte preserva quase toda a imagem e a decisão não muda. Em (c), a segmentação incluiu uma região sem glândulas anotadas (Dice 0,66), o recorte ficou parcial e o modelo passou a errar, um caso de perda de contexto por máscara ruim. Em (d), uma maligna com máscara boa foi chamada de benigna nas duas etapas, indicando um limite do classificador, e não da segmentação.
+
+\section{Limitações}\label{sec:lim}
+(i) Onze dos 16 pacientes estão no treino e no teste do split oficial, o que pode tornar os resultados otimistas. (ii) A validação tem 13 imagens de 3 pacientes, tornando o \emph{early stopping} instável e a variação entre sementes grande. (iii) No GlaS, o recorte por caixa preserva quase toda a imagem, o que limita o poder do experimento para testar a hipótese. (iv) As máscaras do treino da Etapa 3 vieram de um SegFormer que viu essas imagens, sendo melhores que as do teste. (v) Com 80 imagens de teste, os intervalos de confiança são largos.
+
+\section{Conclusão}
+No GlaS, a classificação guiada por segmentação não superou a classificação da imagem completa (F1-macro $0{,}777$ vs. $0{,}850$; $\Delta = -0{,}072$, IC 95\% $[-0{,}119; -0{,}030]$), e H0 não foi rejeitada. Como as glândulas ocupam quase toda a imagem, o recorte preservou cerca de 98\% dela, e a diferença foi dominada pela variabilidade do treino com validação pequena. Trabalhos futuros: validação cruzada por paciente, recortes mais restritos (por glândula ou mascarando o fundo) e maior peso à classe maligna.
+
+\noindent\textbf{Repositório:} \url{https://github.com/USUARIO/REPOSITORIO}
+
+\footnotesize
+\begin{thebibliography}{9}\setlength{\itemsep}{0pt}
+\bibitem{glas} K. Sirinukunwattana \emph{et al.}, ``Gland segmentation in colon histology images: The GlaS challenge contest,'' \emph{Med. Image Anal.}, vol. 35, pp. 489--502, 2017.
+\bibitem{imagenet} J. Deng \emph{et al.}, ``ImageNet: A large-scale hierarchical image database,'' in \emph{CVPR}, 2009.
+\bibitem{mobilenetv3} A. Howard \emph{et al.}, ``Searching for MobileNetV3,'' in \emph{ICCV}, 2019.
+\bibitem{segformer} E. Xie \emph{et al.}, ``SegFormer: Simple and efficient design for semantic segmentation with transformers,'' in \emph{NeurIPS}, 2021.
+\bibitem{unet} O. Ronneberger, P. Fischer, T. Brox, ``U-Net: Convolutional networks for biomedical image segmentation,'' in \emph{MICCAI}, 2015.
+\bibitem{resnet} K. He \emph{et al.}, ``Deep residual learning for image recognition,'' in \emph{CVPR}, 2016.
+\bibitem{mcnemar} Q. McNemar, ``Note on the sampling error of the difference between correlated proportions or percentages,'' \emph{Psychometrika}, vol. 12, pp. 153--157, 1947.
+\bibitem{bootstrap} B. Efron, R. Tibshirani, \emph{An Introduction to the Bootstrap}. Chapman \& Hall, 1993.
+\bibitem{medsam} J. Ma \emph{et al.}, ``Segment anything in medical images,'' \emph{Nat. Commun.}, vol. 15, 654, 2024.
+\end{thebibliography}
+\end{document}

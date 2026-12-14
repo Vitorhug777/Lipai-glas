@@ -1,0 +1,4 @@
+semente,ambos acertam,"b: E1 acerta, E3 erra","c: E1 erra, E3 acerta",ambos erram,p_valor_mcnemar_exato,"significativo (α=0,05)"
+0,51,20,1,8,2.09808349609375e-05,True
+1,71,1,1,7,1.0,False
+2,59,2,4,15,0.6875,False

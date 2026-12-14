@@ -1,0 +1,241 @@
+arquivo,classe,semente,previsto_e1,previsto_e3,previsto_ctrl,dice,iou,acerto_e1,acerto_e3,acerto_ctrl,mudanca
+testA_1.bmp,benign,0,benign,malignant,malignant,0.8935094431869344,0.8075165555505839,True,False,False,acerto→erro
+testA_10.bmp,benign,0,benign,benign,benign,0.7929159303206261,0.6568854235076109,True,True,True,sem mudança
+testA_11.bmp,benign,0,benign,benign,benign,0.601721493487169,0.4303302172525007,True,True,True,sem mudança
+testA_12.bmp,malignant,0,malignant,malignant,malignant,0.9144610360538306,0.8424027754191028,True,True,True,sem mudança
+testA_13.bmp,malignant,0,malignant,benign,benign,0.8612139064569229,0.756256079469191,True,False,False,acerto→erro
+testA_14.bmp,malignant,0,malignant,benign,benign,0.7383330752844321,0.5852044313921309,True,False,False,acerto→erro
+testA_15.bmp,malignant,0,benign,benign,benign,0.6705717427702428,0.5044061152781348,False,False,False,sem mudança
+testA_16.bmp,malignant,0,benign,benign,benign,0.9677951771922084,0.937599937345403,False,False,False,sem mudança
+testA_17.bmp,malignant,0,malignant,benign,benign,0.757989388936993,0.6102922005539454,True,False,False,acerto→erro
+testA_18.bmp,benign,0,benign,malignant,malignant,0.8430709741798678,0.7287145152073832,True,False,False,acerto→erro
+testA_19.bmp,benign,0,benign,benign,benign,0.8752933682843774,0.7782414930275717,True,True,True,sem mudança
+testA_2.bmp,benign,0,benign,benign,benign,0.8771250693459902,0.7811422674073911,True,True,True,sem mudança
+testA_20.bmp,benign,0,benign,benign,benign,0.956348765637764,0.9163490006526736,True,True,True,sem mudança
+testA_21.bmp,benign,0,benign,benign,benign,0.872623497512986,0.7740302335448378,True,True,True,sem mudança
+testA_22.bmp,malignant,0,malignant,benign,benign,0.8230207665485295,0.6992653252980819,True,False,False,acerto→erro
+testA_23.bmp,malignant,0,benign,benign,benign,0.9157460675145604,0.8445863464985475,False,False,False,sem mudança
+testA_24.bmp,malignant,0,benign,benign,benign,0.819061450124462,0.6935682218272786,False,False,False,sem mudança
+testA_25.bmp,benign,0,benign,benign,benign,0.9079179851261704,0.831364286528484,True,True,True,sem mudança
+testA_26.bmp,malignant,0,malignant,malignant,malignant,0.9210897910683172,0.853722379715327,True,True,True,sem mudança
+testA_27.bmp,benign,0,benign,benign,benign,0.8883011939269104,0.7990484374672507,True,True,True,sem mudança
+testA_28.bmp,benign,0,benign,benign,benign,0.886476618845133,0.7961005883197015,True,True,True,sem mudança
+testA_29.bmp,malignant,0,malignant,benign,benign,0.946437563554022,0.8983212867257073,True,False,False,acerto→erro
+testA_3.bmp,malignant,0,benign,benign,benign,0.9552196532653578,0.9142779688101932,False,False,False,sem mudança
+testA_30.bmp,benign,0,benign,benign,benign,0.9550793983001716,0.914021023938558,True,True,True,sem mudança
+testA_31.bmp,benign,0,benign,malignant,malignant,0.962505053106811,0.927720232266251,True,False,False,acerto→erro
+testA_32.bmp,malignant,0,malignant,malignant,malignant,0.8641118857786335,0.7607367970136466,True,True,True,sem mudança
+testA_33.bmp,benign,0,benign,benign,benign,0.917819551400612,0.8481206185054443,True,True,True,sem mudança
+testA_34.bmp,malignant,0,benign,benign,benign,0.9413680391183504,0.8892306995288148,False,False,False,sem mudança
+testA_35.bmp,benign,0,benign,benign,benign,0.9670619091852904,0.93622446280642,True,True,True,sem mudança
+testA_36.bmp,benign,0,benign,benign,benign,0.9494915852748328,0.9038400568388,True,True,True,sem mudança
+testA_37.bmp,benign,0,benign,benign,benign,0.9217150719460676,0.8547973248680761,True,True,True,sem mudança
+testA_38.bmp,malignant,0,malignant,benign,benign,0.8602000053145787,0.7546938141125272,True,False,False,acerto→erro
+testA_39.bmp,malignant,0,malignant,benign,malignant,0.8053080494034682,0.6740717127970629,True,False,True,acerto→erro
+testA_4.bmp,benign,0,benign,benign,benign,0.8201032634956484,0.6950635916879866,True,True,True,sem mudança
+testA_40.bmp,benign,0,benign,benign,benign,0.8971196944893568,0.8134334161257714,True,True,True,sem mudança
+testA_41.bmp,malignant,0,malignant,malignant,malignant,0.8224854389218272,0.6984927966994576,True,True,True,sem mudança
+testA_42.bmp,malignant,0,malignant,malignant,malignant,0.9635639229960464,0.9296896782881584,True,True,True,sem mudança
+testA_43.bmp,benign,0,benign,benign,benign,0.9441295596173996,0.8941717880418066,True,True,True,sem mudança
+testA_44.bmp,benign,0,benign,benign,benign,0.9567049930768629,0.917003327657396,True,True,True,sem mudança
+testA_45.bmp,malignant,0,malignant,benign,benign,0.9364536466096508,0.8805010177736445,True,False,False,acerto→erro
+testA_46.bmp,benign,0,benign,benign,benign,0.9394836889209592,0.8858738702142784,True,True,True,sem mudança
+testA_47.bmp,malignant,0,malignant,malignant,malignant,0.9386936697734888,0.8844700564191929,True,True,True,sem mudança
+testA_48.bmp,malignant,0,malignant,benign,benign,0.957768036334932,0.9189586097195546,True,False,False,acerto→erro
+testA_49.bmp,benign,0,benign,benign,benign,0.851015157964872,0.7406670017138954,True,True,True,sem mudança
+testA_5.bmp,benign,0,benign,malignant,malignant,0.9077110690098212,0.8310173647799997,True,False,False,acerto→erro
+testA_50.bmp,benign,0,benign,benign,benign,0.9301908073439804,0.8694922550016532,True,True,True,sem mudança
+testA_51.bmp,malignant,0,malignant,malignant,malignant,0.9665990592499892,0.9353572472543532,True,True,True,sem mudança
+testA_52.bmp,benign,0,benign,benign,benign,0.958656066407506,0.920595045961687,True,True,True,sem mudança
+testA_53.bmp,malignant,0,benign,benign,benign,0.930631148172057,0.8702620677432933,False,False,False,sem mudança
+testA_54.bmp,benign,0,benign,benign,benign,0.8824604047344633,0.7896457615220186,True,True,True,sem mudança
+testA_55.bmp,benign,0,benign,benign,benign,0.8967986916555445,0.8129057542556273,True,True,True,sem mudança
+testA_56.bmp,malignant,0,malignant,malignant,malignant,0.945817149978181,0.897204076084718,True,True,True,sem mudança
+testA_57.bmp,malignant,0,malignant,benign,benign,0.9348816776493016,0.8777256554802602,True,False,False,acerto→erro
+testA_58.bmp,benign,0,benign,benign,benign,0.9510692937954648,0.9067036441680946,True,True,True,sem mudança
+testA_59.bmp,malignant,0,malignant,benign,benign,0.9328222730179264,0.8741020819989394,True,False,False,acerto→erro
+testA_6.bmp,benign,0,benign,benign,benign,0.9473397226601236,0.8999482008137485,True,True,True,sem mudança
+testA_60.bmp,benign,0,benign,benign,benign,0.943170352239661,0.892452586127246,True,True,True,sem mudança
+testA_7.bmp,benign,0,benign,benign,benign,0.8420698945447483,0.7272199682671523,True,True,True,sem mudança
+testA_8.bmp,malignant,0,malignant,benign,benign,0.9472326636422552,0.8997549894731658,True,False,False,acerto→erro
+testA_9.bmp,benign,0,benign,benign,benign,0.9559517723527576,0.9156203200564692,True,True,True,sem mudança
+testB_1.bmp,malignant,0,malignant,malignant,malignant,0.9163217493166732,0.8455662450906208,True,True,True,sem mudança
+testB_10.bmp,malignant,0,malignant,benign,benign,0.8982678763581138,0.8153233050778251,True,False,False,acerto→erro
+testB_11.bmp,malignant,0,benign,benign,benign,0.9683765138739844,0.9386918065528556,False,False,False,sem mudança
+testB_12.bmp,malignant,0,malignant,malignant,malignant,0.8567352790988008,0.7493761186153489,True,True,True,sem mudança
+testB_13.bmp,malignant,0,malignant,benign,benign,0.9191960929085748,0.8504744356284235,True,False,False,acerto→erro
+testB_14.bmp,malignant,0,malignant,malignant,benign,0.6708980921358771,0.5047755090608632,True,True,False,sem mudança
+testB_15.bmp,malignant,0,malignant,malignant,malignant,0.8145791712793888,0.6871645508022156,True,True,True,sem mudança
+testB_16.bmp,malignant,0,malignant,malignant,malignant,0.7763390110832098,0.634439618582955,True,True,True,sem mudança
+testB_17.bmp,benign,0,benign,malignant,malignant,0.9636645120102146,0.9298769782355588,True,False,False,acerto→erro
+testB_18.bmp,malignant,0,malignant,malignant,malignant,0.9559560482804844,0.915628165563382,True,True,True,sem mudança
+testB_19.bmp,malignant,0,malignant,malignant,malignant,0.9461512016751572,0.8978054567022539,True,True,True,sem mudança
+testB_2.bmp,malignant,0,malignant,malignant,malignant,0.8651502432899829,0.7623478246125674,True,True,True,sem mudança
+testB_20.bmp,malignant,0,malignant,malignant,malignant,0.963238233809814,0.9290834839998484,True,True,True,sem mudança
+testB_3.bmp,malignant,0,malignant,malignant,malignant,0.9714416790916388,0.9444692239072257,True,True,True,sem mudança
+testB_4.bmp,benign,0,benign,malignant,malignant,0.9236159021211602,0.8580727864163638,True,False,False,acerto→erro
+testB_5.bmp,benign,0,benign,benign,benign,0.9568993069452324,0.9173604363572122,True,True,True,sem mudança
+testB_6.bmp,malignant,0,benign,malignant,malignant,0.9152313809481314,0.8437111517367459,False,True,True,erro→acerto
+testB_7.bmp,benign,0,benign,benign,benign,0.941766475374352,0.8899420151213823,True,True,True,sem mudança
+testB_8.bmp,malignant,0,malignant,malignant,malignant,0.925171055961959,0.8607612039978845,True,True,True,sem mudança
+testB_9.bmp,malignant,0,malignant,malignant,malignant,0.8430297544000179,0.728652925696321,True,True,True,sem mudança
+testA_1.bmp,benign,1,benign,benign,benign,0.9449788583509514,0.8956966083863533,True,True,True,sem mudança
+testA_10.bmp,benign,1,benign,benign,benign,0.7908719078145279,0.6540844703930785,True,True,True,sem mudança
+testA_11.bmp,benign,1,benign,malignant,malignant,0.6597719071030693,0.4922832990890071,True,False,False,acerto→erro
+testA_12.bmp,malignant,1,malignant,malignant,malignant,0.929798531606178,0.8688070041630915,True,True,True,sem mudança
+testA_13.bmp,malignant,1,malignant,malignant,malignant,0.7864439097471285,0.6480490815906625,True,True,True,sem mudança
+testA_14.bmp,malignant,1,malignant,malignant,malignant,0.7309181853677068,0.5759425254860222,True,True,True,sem mudança
+testA_15.bmp,malignant,1,malignant,malignant,malignant,0.6868704663459135,0.5230789870627139,True,True,True,sem mudança
+testA_16.bmp,malignant,1,benign,benign,benign,0.968079532386584,0.9381338608638312,False,False,False,sem mudança
+testA_17.bmp,malignant,1,malignant,malignant,malignant,0.9049494097480012,0.8263996365133681,True,True,True,sem mudança
+testA_18.bmp,benign,1,benign,benign,benign,0.8218519388373157,0.6975795028905373,True,True,True,sem mudança
+testA_19.bmp,benign,1,benign,benign,benign,0.8814909721769806,0.788094642287016,True,True,True,sem mudança
+testA_2.bmp,benign,1,benign,benign,benign,0.8376650389437508,0.7206743899215928,True,True,True,sem mudança
+testA_20.bmp,benign,1,benign,benign,benign,0.9438958151816464,0.8937525565661811,True,True,True,sem mudança
+testA_21.bmp,benign,1,benign,benign,benign,0.8705395518603787,0.7707570046337423,True,True,True,sem mudança
+testA_22.bmp,malignant,1,malignant,malignant,malignant,0.7827305936977161,0.6430216594988841,True,True,True,sem mudança
+testA_23.bmp,malignant,1,benign,benign,benign,0.9166324108019228,0.8460954711414489,False,False,False,sem mudança
+testA_24.bmp,malignant,1,malignant,malignant,malignant,0.8507486500030337,0.7402633462255924,True,True,True,sem mudança
+testA_25.bmp,benign,1,benign,benign,benign,0.9173212178759088,0.8472699687309194,True,True,True,sem mudança
+testA_26.bmp,malignant,1,malignant,malignant,malignant,0.9378866235155312,0.883038142895704,True,True,True,sem mudança
+testA_27.bmp,benign,1,benign,benign,benign,0.880968430123069,0.7872596750956332,True,True,True,sem mudança
+testA_28.bmp,benign,1,benign,benign,benign,0.8846498507456781,0.7931588580833735,True,True,True,sem mudança
+testA_29.bmp,malignant,1,malignant,malignant,malignant,0.9491608746697026,0.903240897479302,True,True,True,sem mudança
+testA_3.bmp,malignant,1,benign,benign,malignant,0.9544574759359084,0.9128825025938402,False,False,True,sem mudança
+testA_30.bmp,benign,1,benign,benign,benign,0.9551123870608456,0.9140814526207456,True,True,True,sem mudança
+testA_31.bmp,benign,1,benign,benign,benign,0.9611847809093363,0.9252702148036668,True,True,True,sem mudança
+testA_32.bmp,malignant,1,malignant,malignant,malignant,0.8286948191854674,0.7074969297149254,True,True,True,sem mudança
+testA_33.bmp,benign,1,benign,benign,benign,0.9150368315142552,0.8433805479234362,True,True,True,sem mudança
+testA_34.bmp,malignant,1,malignant,malignant,malignant,0.9422539791857972,0.8908130691529286,True,True,True,sem mudança
+testA_35.bmp,benign,1,benign,benign,benign,0.9617258664366948,0.9262735489095733,True,True,True,sem mudança
+testA_36.bmp,benign,1,benign,benign,benign,0.9521498870362974,0.9086699283194902,True,True,True,sem mudança
+testA_37.bmp,benign,1,benign,benign,benign,0.9411295916944238,0.8888052629598333,True,True,True,sem mudança
+testA_38.bmp,malignant,1,malignant,malignant,malignant,0.8805343373275893,0.7865666332503315,True,True,True,sem mudança
+testA_39.bmp,malignant,1,malignant,malignant,malignant,0.8322472665413688,0.7126913452614514,True,True,True,sem mudança
+testA_4.bmp,benign,1,benign,benign,benign,0.9521016982917476,0.9085821560543232,True,True,True,sem mudança
+testA_40.bmp,benign,1,benign,benign,benign,0.8987428684334017,0.8161062867805369,True,True,True,sem mudança
+testA_41.bmp,malignant,1,malignant,malignant,malignant,0.7882183908045977,0.650462414038416,True,True,True,sem mudança
+testA_42.bmp,malignant,1,malignant,malignant,malignant,0.9615560261994012,0.9259585018151768,True,True,True,sem mudança
+testA_43.bmp,benign,1,benign,benign,benign,0.9344072682380156,0.8768896787546118,True,True,True,sem mudança
+testA_44.bmp,benign,1,benign,benign,benign,0.95740125804985,0.918283534717354,True,True,True,sem mudança
+testA_45.bmp,malignant,1,malignant,malignant,malignant,0.938904916762664,0.8848452241415752,True,True,True,sem mudança
+testA_46.bmp,benign,1,benign,benign,benign,0.9435662838930338,0.8931618420606102,True,True,True,sem mudança
+testA_47.bmp,malignant,1,malignant,malignant,malignant,0.9403612322254776,0.8874356628159671,True,True,True,sem mudança
+testA_48.bmp,malignant,1,malignant,malignant,malignant,0.9574549818295548,0.9183823865081489,True,True,True,sem mudança
+testA_49.bmp,benign,1,benign,benign,benign,0.8540242328968248,0.7452376022362563,True,True,True,sem mudança
+testA_5.bmp,benign,1,malignant,malignant,malignant,0.908003979577334,0.8315085060711883,False,False,False,sem mudança
+testA_50.bmp,benign,1,malignant,benign,benign,0.9207601193933092,0.8531561295489813,False,True,True,erro→acerto
+testA_51.bmp,malignant,1,malignant,malignant,malignant,0.9670380619829322,0.9361797626728756,True,True,True,sem mudança
+testA_52.bmp,benign,1,benign,benign,benign,0.959456303878262,0.9220720931319836,True,True,True,sem mudança
+testA_53.bmp,malignant,1,malignant,malignant,malignant,0.926665413887062,0.8633518623889351,True,True,True,sem mudança
+testA_54.bmp,benign,1,benign,benign,benign,0.8784728578776229,0.7832827444685837,True,True,True,sem mudança
+testA_55.bmp,benign,1,benign,benign,benign,0.8956414481427428,0.81100603299218,True,True,True,sem mudança
+testA_56.bmp,malignant,1,malignant,malignant,malignant,0.9487393265580571,0.9024777113099652,True,True,True,sem mudança
+testA_57.bmp,malignant,1,malignant,malignant,malignant,0.948503864859533,0.9020516891703312,True,True,True,sem mudança
+testA_58.bmp,benign,1,benign,benign,benign,0.953054910349513,0.910319862780656,True,True,True,sem mudança
+testA_59.bmp,malignant,1,malignant,malignant,malignant,0.9426492150341522,0.8915198517250826,True,True,True,sem mudança
+testA_6.bmp,benign,1,benign,benign,benign,0.9478678788991948,0.9009019493744544,True,True,True,sem mudança
+testA_60.bmp,benign,1,benign,benign,benign,0.9462223751624992,0.8979336369078935,True,True,True,sem mudança
+testA_7.bmp,benign,1,benign,benign,benign,0.8766331339131082,0.7803622844661158,True,True,True,sem mudança
+testA_8.bmp,malignant,1,malignant,malignant,malignant,0.9475644966005402,0.9003539823008849,True,True,True,sem mudança
+testA_9.bmp,benign,1,malignant,malignant,malignant,0.9534669750277608,0.9110720371705928,False,False,False,sem mudança
+testB_1.bmp,malignant,1,malignant,malignant,malignant,0.905144074254758,0.8267243689060261,True,True,True,sem mudança
+testB_10.bmp,malignant,1,malignant,malignant,malignant,0.908388554513002,0.8321537468927368,True,True,True,sem mudança
+testB_11.bmp,malignant,1,malignant,malignant,malignant,0.9581859779348212,0.9197284329456592,True,True,True,sem mudança
+testB_12.bmp,malignant,1,malignant,malignant,malignant,0.8609068001198259,0.755782582329864,True,True,True,sem mudança
+testB_13.bmp,malignant,1,benign,benign,benign,0.9255919004865552,0.8614900622079427,False,False,False,sem mudança
+testB_14.bmp,malignant,1,malignant,malignant,malignant,0.707210569417709,0.5470423509721696,True,True,True,sem mudança
+testB_15.bmp,malignant,1,malignant,malignant,malignant,0.8177325351626363,0.6916645847774607,True,True,True,sem mudança
+testB_16.bmp,malignant,1,malignant,malignant,malignant,0.7919248124960249,0.6555260969577849,True,True,True,sem mudança
+testB_17.bmp,benign,1,benign,benign,benign,0.9482172293394596,0.9015333353901211,True,True,True,sem mudança
+testB_18.bmp,malignant,1,malignant,malignant,malignant,0.9560532766261384,0.9158065782670723,True,True,True,sem mudança
+testB_19.bmp,malignant,1,malignant,malignant,malignant,0.9399029450540484,0.8866197115338356,True,True,True,sem mudança
+testB_2.bmp,malignant,1,malignant,malignant,malignant,0.8601618642616852,0.7546350988726368,True,True,True,sem mudança
+testB_20.bmp,malignant,1,benign,benign,benign,0.9639226590475322,0.9303578226712266,False,False,False,sem mudança
+testB_3.bmp,malignant,1,malignant,malignant,malignant,0.9702504591349816,0.942219851168804,True,True,True,sem mudança
+testB_4.bmp,benign,1,benign,benign,benign,0.9652881625597112,0.9329053052564658,True,True,True,sem mudança
+testB_5.bmp,benign,1,benign,benign,benign,0.957784799772694,0.9189894750755911,True,True,True,sem mudança
+testB_6.bmp,malignant,1,malignant,malignant,malignant,0.9582492029335836,0.9198449433703584,True,True,True,sem mudança
+testB_7.bmp,benign,1,benign,benign,benign,0.9472848593366174,0.8998491830749895,True,True,True,sem mudança
+testB_8.bmp,malignant,1,malignant,malignant,malignant,0.9281726050492912,0.8659720860110841,True,True,True,sem mudança
+testB_9.bmp,malignant,1,malignant,malignant,malignant,0.8237090818538017,0.7002596629343566,True,True,True,sem mudança
+testA_1.bmp,benign,2,benign,benign,benign,0.899510850546574,0.817373666058706,True,True,True,sem mudança
+testA_10.bmp,benign,2,benign,benign,benign,0.7728334342523139,0.6297706080196565,True,True,True,sem mudança
+testA_11.bmp,benign,2,benign,benign,benign,0.6546905096924905,0.4866467637441865,True,True,True,sem mudança
+testA_12.bmp,malignant,2,malignant,malignant,malignant,0.918851505261827,0.8498846455725306,True,True,True,sem mudança
+testA_13.bmp,malignant,2,malignant,malignant,malignant,0.8604750428484184,0.7551173297681066,True,True,True,sem mudança
+testA_14.bmp,malignant,2,malignant,malignant,malignant,0.7257188148549856,0.5695123049096876,True,True,True,sem mudança
+testA_15.bmp,malignant,2,benign,benign,benign,0.6638072229449297,0.4967900099025691,False,False,False,sem mudança
+testA_16.bmp,malignant,2,benign,benign,benign,0.9682334465999702,0.9384229828048836,False,False,False,sem mudança
+testA_17.bmp,malignant,2,benign,benign,benign,0.777293567140899,0.635715611083622,False,False,False,sem mudança
+testA_18.bmp,benign,2,malignant,malignant,malignant,0.8127562218463845,0.6845739997141711,False,False,False,sem mudança
+testA_19.bmp,benign,2,benign,benign,benign,0.8658066725648563,0.7633678065473943,True,True,True,sem mudança
+testA_2.bmp,benign,2,benign,benign,benign,0.877258789924054,0.781354404782838,True,True,True,sem mudança
+testA_20.bmp,benign,2,benign,benign,benign,0.9184922428326524,0.8492701386056994,True,True,True,sem mudança
+testA_21.bmp,benign,2,benign,benign,benign,0.8216468724501725,0.6972840765981916,True,True,True,sem mudança
+testA_22.bmp,malignant,2,malignant,malignant,malignant,0.7925929237260174,0.6564421720733428,True,True,True,sem mudança
+testA_23.bmp,malignant,2,benign,malignant,malignant,0.9279782729168694,0.8656338294950515,False,True,True,erro→acerto
+testA_24.bmp,malignant,2,benign,malignant,malignant,0.8669152743931701,0.765093072743425,False,True,True,erro→acerto
+testA_25.bmp,benign,2,malignant,benign,benign,0.8822962843078818,0.7893829750414093,False,True,True,erro→acerto
+testA_26.bmp,malignant,2,malignant,malignant,malignant,0.874232247857348,0.7765653672291097,True,True,True,sem mudança
+testA_27.bmp,benign,2,benign,benign,benign,0.872603502860171,0.7739987706844396,True,True,True,sem mudança
+testA_28.bmp,benign,2,benign,benign,benign,0.8494871191926697,0.7383551573943034,True,True,True,sem mudança
+testA_29.bmp,malignant,2,malignant,malignant,malignant,0.9426777368737108,0.8915708764954996,True,True,True,sem mudança
+testA_3.bmp,malignant,2,benign,malignant,benign,0.9513073548620916,0.9071364801428448,False,True,False,erro→acerto
+testA_30.bmp,benign,2,benign,benign,benign,0.9552320273592788,0.9143006412657022,True,True,True,sem mudança
+testA_31.bmp,benign,2,benign,malignant,malignant,0.9531225927534,0.9104433682069945,True,False,False,acerto→erro
+testA_32.bmp,malignant,2,malignant,malignant,malignant,0.714477593481531,0.5557877403448168,True,True,True,sem mudança
+testA_33.bmp,benign,2,benign,benign,benign,0.9211313719248784,0.8537938243401586,True,True,True,sem mudança
+testA_34.bmp,malignant,2,malignant,malignant,malignant,0.9343381507131396,0.8767679459843639,True,True,True,sem mudança
+testA_35.bmp,benign,2,benign,benign,benign,0.9632692575910474,0.9291412111044284,True,True,True,sem mudança
+testA_36.bmp,benign,2,benign,benign,benign,0.944270956025216,0.8944254791646801,True,True,True,sem mudança
+testA_37.bmp,benign,2,benign,malignant,malignant,0.9302415757264596,0.8695809769931702,True,False,False,acerto→erro
+testA_38.bmp,malignant,2,malignant,malignant,malignant,0.8559247692901505,0.748136788836068,True,True,True,sem mudança
+testA_39.bmp,malignant,2,malignant,malignant,malignant,0.8165798588160643,0.6900168675506306,True,True,True,sem mudança
+testA_4.bmp,benign,2,benign,benign,benign,0.8760956519236857,0.7795108662255996,True,True,True,sem mudança
+testA_40.bmp,benign,2,malignant,malignant,malignant,0.8828205159902588,0.7902226353295269,False,False,False,sem mudança
+testA_41.bmp,malignant,2,malignant,malignant,malignant,0.8174917362390416,0.6913201043001723,True,True,True,sem mudança
+testA_42.bmp,malignant,2,malignant,malignant,malignant,0.9568036357686026,0.9171845958968168,True,True,True,sem mudança
+testA_43.bmp,benign,2,benign,benign,benign,0.9358328245040052,0.8794039564956753,True,True,True,sem mudança
+testA_44.bmp,benign,2,benign,benign,benign,0.95141836725884,0.907338386971056,True,True,True,sem mudança
+testA_45.bmp,malignant,2,malignant,malignant,malignant,0.9303142635830476,0.8697080197584504,True,True,True,sem mudança
+testA_46.bmp,benign,2,benign,benign,benign,0.9281703761307324,0.8659682056370767,True,True,True,sem mudança
+testA_47.bmp,malignant,2,malignant,malignant,malignant,0.9147086382559808,0.8428231076916352,True,True,True,sem mudança
+testA_48.bmp,malignant,2,benign,benign,benign,0.9466520691019928,0.8987078640719849,False,False,False,sem mudança
+testA_49.bmp,benign,2,benign,benign,benign,0.8449628203676443,0.7315459928628384,True,True,True,sem mudança
+testA_5.bmp,benign,2,malignant,malignant,malignant,0.8980049175452486,0.8148901314013995,False,False,False,sem mudança
+testA_50.bmp,benign,2,benign,benign,benign,0.931423132795672,0.8716482280142509,True,True,True,sem mudança
+testA_51.bmp,malignant,2,malignant,malignant,malignant,0.96640477030657,0.9349934505727264,True,True,True,sem mudança
+testA_52.bmp,benign,2,benign,benign,benign,0.9583532158247502,0.920036648107689,True,True,True,sem mudança
+testA_53.bmp,malignant,2,malignant,malignant,malignant,0.9179804760441534,0.8483954824475173,True,True,True,sem mudança
+testA_54.bmp,benign,2,benign,benign,benign,0.8580603556633986,0.7514060484009908,True,True,True,sem mudança
+testA_55.bmp,benign,2,benign,benign,benign,0.898084362619436,0.8150209799675149,True,True,True,sem mudança
+testA_56.bmp,malignant,2,malignant,malignant,malignant,0.9456288705028314,0.8968652915921583,True,True,True,sem mudança
+testA_57.bmp,malignant,2,malignant,malignant,malignant,0.945476409283773,0.896591046049155,True,True,True,sem mudança
+testA_58.bmp,benign,2,benign,benign,benign,0.9348105955704588,0.8776003513394818,True,True,True,sem mudança
+testA_59.bmp,malignant,2,benign,benign,benign,0.9335089866788236,0.8753088165007303,False,False,False,sem mudança
+testA_6.bmp,benign,2,benign,benign,benign,0.9326011113105808,0.8737137739160037,True,True,True,sem mudança
+testA_60.bmp,benign,2,benign,benign,benign,0.9393930644183294,0.8857127300446477,True,True,True,sem mudança
+testA_7.bmp,benign,2,benign,benign,benign,0.8590586026552233,0.7529384109073813,True,True,True,sem mudança
+testA_8.bmp,malignant,2,malignant,malignant,malignant,0.9410879802262896,0.8887310396452014,True,True,True,sem mudança
+testA_9.bmp,benign,2,benign,benign,benign,0.9527588500627124,0.9097798058448782,True,True,True,sem mudança
+testB_1.bmp,malignant,2,benign,benign,benign,0.8260869565217391,0.7037037037037037,False,False,False,sem mudança
+testB_10.bmp,malignant,2,benign,benign,benign,0.9257385259201693,0.8617441360941661,False,False,False,sem mudança
+testB_11.bmp,malignant,2,benign,benign,benign,0.9513414730081632,0.9071985289026012,False,False,False,sem mudança
+testB_12.bmp,malignant,2,malignant,malignant,malignant,0.8615485386211851,0.7567723068120411,True,True,True,sem mudança
+testB_13.bmp,malignant,2,benign,benign,benign,0.9320946723450022,0.8728251917159915,False,False,False,sem mudança
+testB_14.bmp,malignant,2,malignant,malignant,malignant,0.7036467467062368,0.5427893553847435,True,True,True,sem mudança
+testB_15.bmp,malignant,2,malignant,malignant,malignant,0.8030017832375669,0.6708462652596731,True,True,True,sem mudança
+testB_16.bmp,malignant,2,malignant,malignant,malignant,0.7879468932194928,0.6500927136043252,True,True,True,sem mudança
+testB_17.bmp,benign,2,benign,benign,benign,0.9389465067736258,0.8849191042371913,True,True,True,sem mudança
+testB_18.bmp,malignant,2,malignant,malignant,malignant,0.9495932658979982,0.9040243508242646,True,True,True,sem mudança
+testB_19.bmp,malignant,2,malignant,malignant,malignant,0.9332660907722584,0.8748818076364452,True,True,True,sem mudança
+testB_2.bmp,malignant,2,benign,benign,benign,0.8721877683427154,0.7733448386714719,False,False,False,sem mudança
+testB_20.bmp,malignant,2,malignant,malignant,malignant,0.940214998652973,0.8871752265392735,True,True,True,sem mudança
+testB_3.bmp,malignant,2,malignant,malignant,malignant,0.9676166657011528,0.937264903020077,True,True,True,sem mudança
+testB_4.bmp,benign,2,benign,benign,benign,0.9307985871863568,0.8705549544093153,True,True,True,sem mudança
+testB_5.bmp,benign,2,benign,benign,benign,0.9560706834345788,0.9158385230334348,True,True,True,sem mudança
+testB_6.bmp,malignant,2,benign,benign,benign,0.9369639629245028,0.8814037626628075,False,False,False,sem mudança
+testB_7.bmp,benign,2,benign,benign,benign,0.9376511910479408,0.8826208333333333,True,True,True,sem mudança
+testB_8.bmp,malignant,2,malignant,malignant,malignant,0.9160808526641624,0.8451560754469511,True,True,True,sem mudança
+testB_9.bmp,malignant,2,benign,benign,benign,0.8315159249215718,0.7116193901622156,False,False,False,sem mudança
